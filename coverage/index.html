@@ -13,7 +13,7 @@
       <img src="./assets/0.13.2/loading.gif" alt="loading"/>
     </div>
     <div id="wrapper" class="hide">
-      <div class="timestamp">Generated <abbr class="timeago" title="2025-10-14T20:09:13-06:00">2025-10-14T20:09:13-06:00</abbr></div>
+      <div class="timestamp">Generated <abbr class="timeago" title="2025-10-14T20:32:04-06:00">2025-10-14T20:32:04-06:00</abbr></div>
       <ul class="group_tabs"></ul>
 
       <div id="content">
@@ -29,7 +29,7 @@
      covered at
      <span class="covered_strength">
        <span class="green">
-         1.02
+         1.11
        </span>
     </span> hits/line
     )
@@ -42,8 +42,8 @@
   </div>
 
   <div class="t-line-summary">
-    <b>65</b> relevant lines,
-    <span class="green"><b>65</b> lines covered</span> and
+    <b>72</b> relevant lines,
+    <span class="green"><b>72</b> lines covered</span> and
     <span class="red"><b>0</b> lines missed. </span>
     (<span class="green">
   100.0%
@@ -215,11 +215,11 @@
           <tr class="t-file">
             <td class="strong t-file__name"><a href="#1170a6ff47591244bab905e65e38150a420f13e2" class="src_link" title="spec/models/character_spec.rb">spec/models/character_spec.rb</a></td>
             <td class="green strong cell--number t-file__coverage">100.00 %</td>
-            <td class="cell--number">11</td>
-            <td class="cell--number">5</td>
-            <td class="cell--number">5</td>
+            <td class="cell--number">18</td>
+            <td class="cell--number">12</td>
+            <td class="cell--number">12</td>
             <td class="cell--number">0</td>
-            <td class="cell--number">1.20</td>
+            <td class="cell--number">1.67</td>
             
           </tr>
         
@@ -501,7 +501,7 @@
 
             
 
-            <code class="ruby">          :intellect, :reason, :creativity, :presence,</code>
+            <code class="ruby">            :intellect, :reason, :creativity, :influence,</code>
           </li>
         </div>
       
@@ -511,7 +511,7 @@
 
             
 
-            <code class="ruby">          numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 20 },</code>
+            <code class="ruby">            numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 20 },</code>
           </li>
         </div>
       
@@ -521,7 +521,7 @@
 
             
 
-            <code class="ruby">          presence: true</code>
+            <code class="ruby">            presence: true</code>
           </li>
         </div>
       
@@ -2664,7 +2664,7 @@
 
             
 
-            <code class="ruby">    presence { rand(8..18) }</code>
+            <code class="ruby">    influence { rand(8..18) }</code>
           </li>
         </div>
       
@@ -2707,8 +2707,8 @@
     
 
     <div class="t-line-summary">
-      <b>5</b> relevant lines.
-      <span class="green"><b>5</b> lines covered</span> and
+      <b>12</b> relevant lines.
+      <span class="green"><b>12</b> lines covered</span> and
       <span class="red"><b>0</b> lines missed.</span>
     </div>
 
@@ -2820,7 +2820,91 @@
         </div>
       
         <div>
-          <li class="never" data-hits="" data-linenumber="10">
+          <li class="covered" data-hits="2" data-linenumber="10">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :description }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="11">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :strength }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="12">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :coordination }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="13">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :intellect }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="14">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :reason }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="15">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :creativity }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="2" data-linenumber="16">
+            
+              <span class="hits">2</span>
+            
+
+            
+
+            <code class="ruby">    it { should validate_presence_of :influence }</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="17">
             
 
             
@@ -2830,7 +2914,7 @@
         </div>
       
         <div>
-          <li class="never" data-hits="" data-linenumber="11">
+          <li class="never" data-hits="" data-linenumber="18">
             
 
             

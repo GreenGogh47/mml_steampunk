@@ -24,7 +24,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_011602) do
     t.integer "intellect"
     t.integer "reason"
     t.integer "creativity"
-    t.integer "presence"
+    t.integer "influence"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

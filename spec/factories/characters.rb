@@ -9,6 +9,6 @@ FactoryBot.define do
     intellect { rand(8..18) }
     reason { rand(8..18) }
     creativity { rand(8..18) }
-    presence { rand(8..18) }
+    influence { rand(8..18) }
   end
 end

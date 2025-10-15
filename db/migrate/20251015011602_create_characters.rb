@@ -10,7 +10,7 @@ class CreateCharacters < ActiveRecord::Migration[8.0]
       t.integer :intellect
       t.integer :reason
       t.integer :creativity
-      t.integer :presence
+      t.integer :influence
 
       t.timestamps
     end
