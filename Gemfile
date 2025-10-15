@@ -51,6 +51,19 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  gem 'pry'
+  gem 'rspec-rails' # run `rails g rspec:install`
+  gem 'simplecov' # !!RAILS HELPER ADD!!
+  gem 'net-http'
+
+  gem 'capybara' # https://github.com/teamcapybara/capybara
+  gem 'shoulda-matchers' # https://github.com/thoughtbot/shoulda-matchers # !!RAILS HELPER ADD!!
+  gem 'launchy' # https://github.com/copiousfreetime/launchy
+  gem 'orderly' # https://github.com/jmondo/orderly
+
+  gem 'factory_bot_rails' # !!RAILS HELPER ADD!! https://github.com/thoughtbot/factory_bot_rails
+  gem 'faker' # https://github.com/faker-ruby/faker
 end
 
 group :development do

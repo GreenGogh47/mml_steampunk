@@ -1,0 +1,67 @@
+<%= form_with(model: character) do |form| %>
+  <% if character.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(character.errors.count, "error") %> prohibited this character from being saved:</h2>
+
+      <ul>
+        <% character.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.textarea :description %>
+  </div>
+
+  <div>
+    <%= form.label :strength, style: "display: block" %>
+    <%= form.number_field :strength %>
+  </div>
+
+  <div>
+    <%= form.label :coordination, style: "display: block" %>
+    <%= form.number_field :coordination %>
+  </div>
+
+  <div>
+    <%= form.label :health, style: "display: block" %>
+    <%= form.number_field :health %>
+  </div>
+
+  <div>
+    <%= form.label :beauty, style: "display: block" %>
+    <%= form.number_field :beauty %>
+  </div>
+
+  <div>
+    <%= form.label :intellect, style: "display: block" %>
+    <%= form.number_field :intellect %>
+  </div>
+
+  <div>
+    <%= form.label :reason, style: "display: block" %>
+    <%= form.number_field :reason %>
+  </div>
+
+  <div>
+    <%= form.label :creativity, style: "display: block" %>
+    <%= form.number_field :creativity %>
+  </div>
+
+  <div>
+    <%= form.label :presense, style: "display: block" %>
+    <%= form.number_field :presense %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
