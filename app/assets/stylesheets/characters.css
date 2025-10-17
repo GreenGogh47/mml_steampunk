@@ -1,0 +1,28 @@
+.character-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%;
+}
+
+.character-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.character-card .card-img-top {
+  height: 250px;
+  object-fit: cover;
+}
+
+.character-card .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.character-card .card-title {
+  /* color: #6c4a3f; steampunk brown for later */
+  font-weight: 600;
+}
+
+.character-card .btn {
+  margin-top: auto;
+}

@@ -1,52 +1,24 @@
-<div id="<%= dom_id character %>">
-  <p>
-    <strong>Name:</strong>
-    <%= character.name %>
-  </p>
+.character-portrait .card-img-top {
+  height: 400px;
+  object-fit: cover;
+}
 
-  <p>
-    <strong>Description:</strong>
-    <%= character.description %>
-  </p>
+.stat-box {
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
 
-  <p>
-    <strong>Strength:</strong>
-    <%= character.strength %>
-  </p>
+.stat-box:hover {
+  background-color: #f8f9fa;
+  transform: scale(1.05);
+}
 
-  <p>
-    <strong>Coordination:</strong>
-    <%= character.coordination %>
-  </p>
+.progress {
+  height: 20px;
+}
 
-  <p>
-    <strong>Health:</strong>
-    <%= character.health %>
-  </p>
-
-  <p>
-    <strong>Beauty:</strong>
-    <%= character.beauty %>
-  </p>
-
-  <p>
-    <strong>Intellect:</strong>
-    <%= character.intellect %>
-  </p>
-
-  <p>
-    <strong>Reason:</strong>
-    <%= character.reason %>
-  </p>
-
-  <p>
-    <strong>Creativity:</strong>
-    <%= character.creativity %>
-  </p>
-
-  <p>
-    <strong>Presense:</strong>
-    <%= character.presense %>
-  </p>
-
-</div>
+.bg-purple {
+  background-color: #6f42c1 !important;
+}
