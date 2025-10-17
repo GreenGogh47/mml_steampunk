@@ -17,6 +17,11 @@
   </div>
 
   <div>
+    <%= form.label :image %>
+    <%= form.file_field :image, direct_upload: true %>
+  </div>
+
+  <div>
     <%= form.label :description, style: "display: block" %>
     <%= form.textarea :description %>
   </div>
@@ -57,8 +62,8 @@
   </div>
 
   <div>
-    <%= form.label :presense, style: "display: block" %>
-    <%= form.number_field :presense %>
+    <%= form.label :influence, style: "display: block" %>
+    <%= form.number_field :influence %>
   </div>
 
   <div>

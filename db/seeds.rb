@@ -7,3 +7,19 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+require 'factory_bot_rails'
+require 'open-uri'
+
+include FactoryBot::Syntax::Methods
+
+Character.delete_all
+
+puts "Creating Random Characters..."
+5.times do
+  character = create(:character)
+  file = URI.open("https://picsum.photos/300/300")
+  character.image.attach(io: file, filename: "char#{character.id}.jpg")
+end
+
+puts "Ready!"

@@ -1,10 +1,113 @@
-<p style="color: green"><%= notice %></p>
-
-<%= render @character %>
-
-<div>
-  <%= link_to "Edit this character", edit_character_path(@character) %> |
-  <%= link_to "Back to characters", characters_path %>
-
-  <%= button_to "Destroy this character", @character, method: :delete %>
+<div class="container my-5">
+  <%= link_to "← Back to Characters", characters_path, class: "btn btn-outline-secondary mb-4" %>
+  
+  <div class="row">
+    <!-- Character Image and Basic Info -->
+    <div class="col-md-4">
+      <div class="card character-portrait">
+        <% if @character.image.attached? %>
+          <%= image_tag @character.image, class: "card-img-top" %>
+        <% else %>
+          <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 400px;">
+            <span class="text-white display-1"><%= @character.name[0] %></span>
+          </div>
+        <% end %>
+        <div class="card-body text-center">
+          <h3 class="card-title"><%= @character.name %></h3>
+          <div class="d-grid gap-2 mt-3">
+            <%= link_to "Edit", edit_character_path(@character), class: "btn btn-warning" %>
+            <%= button_to "Delete", @character, method: :delete, class: "btn btn-danger", 
+                data: { turbo_confirm: "Are you sure?" } %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Character Stats -->
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Description</h5>
+        </div>
+        <div class="card-body">
+          <p><%= @character.description %></p>
+        </div>
+      </div>
+      
+      <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Primary Attributes</h5>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <% [
+              ['Strength', @character.strength, 'danger'],
+              ['Coordination', @character.coordination, 'warning'],
+              ['Health', @character.health, 'success'],
+              ['Beauty', @character.beauty, 'info'],
+              ['Intellect', @character.intellect, 'primary'],
+              ['Reason', @character.reason, 'secondary'],
+              ['Creativity', @character.creativity, 'purple'],
+              ['Influence', @character.influence, 'dark']
+            ].each do |stat_name, value, color| %>
+              <div class="col-md-6">
+                <div class="d-flex justify-content-between mb-1">
+                  <span><%= stat_name %></span>
+                  <strong><%= value %></strong>
+                </div>
+                <div class="progress">
+                  <div class="progress-bar bg-<%= color %>" 
+                       style="width: <%= (value / 20.0 * 100) %>%"
+                       role="progressbar"
+                       aria-valuenow="<%= value %>" 
+                       aria-valuemin="0" 
+                       aria-valuemax="20"></div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Secondary Attributes</h5>
+        </div>
+        <div class="card-body">
+          <div class="row text-center">
+            <div class="col-md-4">
+              <div class="stat-box">
+                <h3 class="text-primary"><%= @character.willpower %></h3>
+                <p class="text-muted mb-0">Willpower</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-box">
+                <h3 class="text-success"><%= @character.max_spirit %></h3>
+                <p class="text-muted mb-0">Max Spirit</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="stat-box">
+                <h3 class="text-info"><%= @character.perception %></h3>
+                <p class="text-muted mb-0">Perception</p>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <div class="stat-box">
+                <h3 class="text-warning"><%= @character.system_strength %></h3>
+                <p class="text-muted mb-0">System Strength</p>
+              </div>
+            </div>
+            <div class="col-md-6 mt-3">
+              <div class="stat-box">
+                <h3 class="text-danger"><%= @character.fitness %></h3>
+                <p class="text-muted mb-0">Fitness</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

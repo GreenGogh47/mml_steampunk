@@ -7,6 +7,8 @@ class Character < ApplicationRecord
             numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 20 },
             presence: true
 
+  has_one_attached :image
+
   # Secondary attributes
   def willpower
     ((health + influence * 2) / 3.0).round
