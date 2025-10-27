@@ -15,16 +15,36 @@
         <div class="card-body text-center">
           <h3 class="card-title"><%= @character.name %></h3>
           <div class="d-grid gap-2 mt-3">
+    <!-- Character Stats Bar Chart -->
+            <div 
+              data-controller="primary-stats-chart"
+              data-primary-stats-chart-labels-value='<%= ["Strength", "Coordination", "Health", "Intellect", "Reason", "Creativity", "Beauty", "Influence"].to_json %>'
+              data-primary-stats-chart-data-value='<%= [@character.strength, @character.coordination, @character.health, @character.intellect, @character.reason, @character.creativity, @character.beauty, @character.influence].to_json %>'>
+              <canvas width="50" height="50"></canvas>
+            </div>
             <%= link_to "Edit", edit_character_path(@character), class: "btn btn-warning" %>
-            <%= button_to "Delete", @character, method: :delete, class: "btn btn-danger", 
-                data: { turbo_confirm: "Are you sure?" } %>
           </div>
         </div>
       </div>
     </div>
-    
-    <!-- Character Stats -->
+
     <div class="col-md-8">
+      <!-- Primary Stats Bar Chart -->
+      <div class="card mb-4">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Description</h5>
+        </div>
+        <div class="card-body">
+          <div 
+            data-controller="primary-stats-chart"
+            data-primary-stats-chart-labels-value='<%= ["Strength", "Coordination", "Health", "Intellect", "Reason", "Creativity", "Beauty", "Influence"].to_json %>'
+            data-primary-stats-chart-data-value='<%= [@character.strength, @character.coordination, @character.health, @character.intellect, @character.reason, @character.creativity, @character.beauty, @character.influence].to_json %>'>
+            <canvas width="50" height="50"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
       <div class="card mb-4">
         <div class="card-header bg-dark text-white">
           <h5 class="mb-0">Description</h5>
@@ -34,41 +54,7 @@
         </div>
       </div>
       
-      <div class="card mb-4">
-        <div class="card-header bg-dark text-white">
-          <h5 class="mb-0">Primary Attributes</h5>
-        </div>
-        <div class="card-body">
-          <div class="row g-3">
-            <% [
-              ['Strength', @character.strength, 'danger'],
-              ['Coordination', @character.coordination, 'warning'],
-              ['Health', @character.health, 'success'],
-              ['Beauty', @character.beauty, 'info'],
-              ['Intellect', @character.intellect, 'primary'],
-              ['Reason', @character.reason, 'secondary'],
-              ['Creativity', @character.creativity, 'purple'],
-              ['Influence', @character.influence, 'dark']
-            ].each do |stat_name, value, color| %>
-              <div class="col-md-6">
-                <div class="d-flex justify-content-between mb-1">
-                  <span><%= stat_name %></span>
-                  <strong><%= value %></strong>
-                </div>
-                <div class="progress">
-                  <div class="progress-bar bg-<%= color %>" 
-                       style="width: <%= (value / 20.0 * 100) %>%"
-                       role="progressbar"
-                       aria-valuenow="<%= value %>" 
-                       aria-valuemin="0" 
-                       aria-valuemax="20"></div>
-                </div>
-              </div>
-            <% end %>
-          </div>
-        </div>
-      </div>
-      
+      <!-- Secondary Attributes -->
       <div class="card">
         <div class="card-header bg-dark text-white">
           <h5 class="mb-0">Secondary Attributes</h5>
