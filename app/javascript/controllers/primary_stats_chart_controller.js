@@ -1,4 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
+import Chart from "chart.js/auto"
+
+// Register all built-in elements/controls so Chart works when loaded via importmap
+Chart.register(...registerables)
 
 export default class extends Controller {
   static values = {
